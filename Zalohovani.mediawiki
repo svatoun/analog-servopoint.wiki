@@ -5,7 +5,7 @@ nastavení se vypíše jako posloupnost příkazů, které, jsou-li provedené n
 
 Po výmazu (příkaz CLR), nebo jiném poškození či výměně Arduina můžete původní nastavení obnovit tím, že do okna terminálu ovládajícího ServoPoint vepíšete (vykopírujete) uloženou posloupnost příkazů.
 
-POZOR - ServoPoint má poměrně malý vstupní buffer (úspora RAM). Doporučuji nastavení kopírovat do terminálu po 3-5 řádcích, aby nedošlo k oříznutí textu.
+'''POZOR''' - ServoPoint má poměrně malý vstupní buffer (úspora RAM). Doporučuji nastavení kopírovat do terminálu po 3-5 řádcích, aby nedošlo k oříznutí textu.
 
-VELKÝ POZOR: Upgrade software mohou zahrnovat změny formátu dat v EEPROM. V takovém případě se EEPROM při startu Arduina vyčistí - při upgrade SW určitě udělejte nejprve zálohu nastavení.
+'''VELKÝ POZOR''': Upgrade software mohou zahrnovat změny formátu dat v EEPROM. V takovém případě se EEPROM při startu Arduina vyčistí - při upgrade SW určitě udělejte nejprve zálohu nastavení.
 
