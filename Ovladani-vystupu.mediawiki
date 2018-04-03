@@ -19,7 +19,7 @@ Příklady:
 <blockquote><pre>
 OUT:1:1
 OUT:2:-
-</blockquote></pre>
+</pre></blockquote>
 Zapne výstup č. 1 (rozsvítí se zabudovaná LED v Arduinu), vypne výstup č. 2.
 
 == Impulz ==
