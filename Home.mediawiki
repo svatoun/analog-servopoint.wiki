@@ -46,3 +46,5 @@ Možnosti rozšiřujících desek budou popsané samostatně.
 # [[Ovladani-serv|Ovládání serv]]
 # [[Ovladani-vystupu|Ovládání spínaných výstupů]]
 # [[Cekani|Čekání]]
+# [[Zalohovani|Zálohování konfigurace]]
+# [[Slozite-akce|Složité akce a podmínky]]
