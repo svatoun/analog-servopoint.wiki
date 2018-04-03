@@ -20,4 +20,6 @@ kde "x" je doba prodlev. Akce následující v sekvenci po <code>WAT</code> se z
 |-
 | 120-254 || 10s || cca 22min
 |}
-Příklad - potřebuji nastavit čas 2 minuty a 30 sekund. Musím zvolit 5s přesnost, tzn. je to 30 (5s dlouhých) jednotek. Musím přičíst dolní mez - <code>60</code>. Výsledek je tedy <code>30 + 60 =</code> '''90'''
+Příklad - potřebuji nastavit čas 2 minuty a 30 sekund. Musím zvolit 5s přesnost, tzn. je to 30 (5s dlouhých) jednotek. Musím přičíst dolní mez - <code>60</code>. Výsledek je tedy <code>30 + 60 =</code> '''90'''. 
+
+Možná doplním "lidskou" konfiguraci s automatickým zaokrouhlováním - jestli zbude místo.
