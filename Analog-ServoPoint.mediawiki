@@ -1,9 +1,7 @@
 
-= Přiřazení funkce tlačítku =
-
 Tlačítka jsou číslovaná 1..16, podle polohy v tlačítkové matici. Jako pokyn k činnosti se bere '''změna''' sepnutého stavu tlačítka, tedy sepnutí i rozepnutí. Každý taková pokyn může spustit jednu nebo více *sekvencí* činností - akcí. Nemusí spustit nic - např. rozepnutí tlačítka, které na 100 sekund rozsvítí lampy nemusí mít přiřazenou žádnou činnost.
 
-Každá '''definice''' má své číslo, může jich být max. 60. Zadáním již použitého čísla definice se stará definice '''přepíše''' nově zadanými údaji pro spuštění a novou sekvencí akcí. 
+Každá '''definice''' má své číslo, může jich být max. 63. Zadáním již použitého čísla definice se stará definice '''přepíše''' nově zadanými údaji pro spuštění a novou sekvencí akcí. 
 <blockquote><code>
    DEF:x:y
 </code></blockquote>
@@ -150,6 +148,11 @@ Po spuštění <code>CAL</code> se servo nastaví do (prozatím definované) lev
 
 '''Příkaz CAL je konfigurační, neukládá se do sekvence akcí pro reakce na tlačítka'''
 
+Příklad kalibrace serva:
+<blockquote>
+CAL:5
+</blockquote>
+
 == Nastavení ohlasu serva ==
 Každé servo může být (volitelně) spojené s jedním výstupem, na kterém se signalizuje "ohlas" polohy. Při pohybu serva do pravé polohy se takový výstup sepne, při pohybu serva do levé polohy se rozepne. Pokud se servo pohybuje do polohy zadané jako stupně, má ohlas jiný význam - je sepnutý '''během''' pohybu serva, rozepnutý, je-li servo v klidu.
 
@@ -157,7 +160,9 @@ Ohlas serva se nastaví jako
 <blockquote>
 SFB:s:o
 </blockquote>
-kde "s" je číslo serva, "o" je číslo výstupu. Pokud je číslo výstupu 0, ohlas u serva se zruší (příkaz <code>SFB</code> zmizí z konfigurace). Dvě serva mohou mít přiřazený stejný výstup; pak platí, že poslední pohyb vyhrává. Po zapnutí napájení Arduino vyhodnotí polohy serva a je-li některé v (zapamatované) poloze R (pravé), zapne jeho ohlas.
+kde "s" je číslo serva, "o" je číslo výstupu. Pokud je číslo výstupu 0, ohlas u serva se zruší (příkaz <code>SFB</code> zmizí z konfigurace). Dvě serva mohou mít přiřazený stejný výstup; pak platí, že poslední pohyb vyhrává. Po zapnutí napájení Arduino vyhodnotí polohy serva a je-li některé v (zapamatované) poloze R (pravé), zapne jeho ohlas. 
+
+Sepnutí výstupů odpovídající ohlasům je možné kontrolovat ve výpisu příkazu <code>INF</code>, kde každému sepnutému výstupu odpovídá "1" v řádku "<code>Out state</code>".
 
 Ohlasy je možné použít pro spínání přídavných zařízení, signalizaci, ... například pro provázání s řízením znaků návěstidel podle polohy výhybek.
 
@@ -183,7 +188,6 @@ kde "x" je číslo serva (1-8) a "p" je poloha. Poloha může být
 * L - úhel levé polohy nastavený příkazem RNG
 * R - úhel pravé polohy nastavený příkazem RNG
 * konkrétní úhel, kam se má páka serva nastavit.
-Nepovinně je možné uvést jako poslední parametr rychlost pohybu páky; v takovém případě se použije namísto rychlosti serva nastavené pomocí <code>RNG</code>.
 
 V zapojení desky ServoPoint jsou vyvedené 2 řídící PWM signály pro serva, znamená to, že některé dvojice serv se mohou pohybovat zároveň. Jde o dvojice <code>1,2 - 3,4 - 5,6 a 7,8</code>. Pokud se spustí pohyb jednoho serva z dvojice bez čekání na dokončení, a spustí se druhé servo z dvojice, začne se pohybovat okamžitě. Pokud se vykonají akce ke spuštění serv mimo určené dvojice, čeká se vždy na uvolnění signálu (dokončení pohybu serva). Potřebujete-li pohybovat servy zároveň, musíte jejich zapojení podřídit uspořádání do dvojic.
 
@@ -191,12 +195,20 @@ Pokud není možné servem hýbat (servo mimo pár je nyní v pohybu), akce zabl
 
 Po '''dokončení''' pohybu serva se opraví výstup ohlasu, je-li pro servo nastavený. Pokud je servo již v poloze nařízené příkazem, povel se považuje za vykonaný ihned.
 
-== Práce se spínanými výstupy ==
+Příklady:
+<blockquote><pre>
+MOV:1:R
+MOV:2:L
+MOV:3:150
+</blockquote></pre>
+Nastaví nejprve servo 1 do pravé polohy (zkonfiurované předtím příkazem <code>RNG</code>), pak servo 2 do levé polohy a nakonec nastaví servo 3 na úhel 150 stupňů.
+
+= Práce se spínanými výstupy =
 
 == Zapnutí a vypnutí ==
 K zapnutí a vypnutí slouží příkaz
 <blockquote><pre>
-OUT:x:s
+OUT:x:skv
 OUT:x:T
 </pre></blockquote>
 kde "x" je číslo výstupu (1-63) a "s" představuje stav. Základní stavy jsou
@@ -206,16 +218,28 @@ zapnutí výstupu
 vypnutí výstupu
 T
 změna stavu - zapnutý výstup vypne, vypnutý zapne.
-Ke změně dojde okamžitě, je-li zapotřebí před nebo po vypnutí čekat, musí se použít příkaz WAT (viz dále).
+Ke změně dojde okamžitě, je-li zapotřebí před nebo po vypnutí čekat, musí se použít příkaz WAT (viz dále). Sepnutí výstupů je možné kontrolovat ve výpisu příkazu <code>INF</code>, kde každému sepnutému výstupu odpovídá "1" v řádku "<code>Out state</code>".
 
-== Pulz ==
+Příklady:
+<blockquote><pre>
+OUT:1:1
+OUT:2:-
+</blockquote></pre>
+Zapne výstup č. 1 (rozsvítí se zabudovaná LED v Arduinu), vypne výstup č. 2.
+
+== Impulz ==
 Některá zařízení se spínají krátkým elektrickým pulzem, po kterém musí zůstat výstup opět vypnutý. Pulz se dá na výstup poslat příkazy
 <blockquote><pre>
 OUT:x:P
 OUT:x:P:d
 </pre></blockquote>
-kde "d" je nepovinné, a představuje délku pulzu v jednotkách 50ms. Standardní pulz trvá 100ms. Po skončení pulzu zůstane výstup vypnutý.
-"Reverzní" operace k pulzu je vypnutí výstupu.
+kde "d" je nepovinné, a představuje délku pulzu v jednotkách 1ms. Standardní pulz trvá 100ms. Po skončení pulzu zůstane výstup vypnutý.
+"Reverzní" operace k pulzu je vypnutí výstupu. Pozor: kvůli úspoře místa se uchovávají časy v jednotkách 50ms. Zadaný čas se zaokrouhlí.
+
+Příklad:
+OUT:1:P:1000
+OUT:2:P
+Sepne výstup č. 1 (LEDku Arduina) na dobu 1000ms = 1s. Výstup 2 sepne na 
 
 == Konfigurace blikání ==
 Popis "blikací sekvence" se musí provést zvlášť (důvod viz kód programu a datové struktury). Nejprve se nadefinují styly blikání (celkem 4 možné), následně lze výstup namísto prostého zapnutí nechat blikat (střídavě zapínat a vypínat) určitým stylem.
@@ -251,13 +275,23 @@ OUT:x:F:y:i
 </pre></blockquote>
 Do protifáze je možné přivést pouze výstup bezprostředně následující, nelze určit konkrétní výstup číslem jako u jiných akcí.
 
-== Čekání ==
+= Čekání =
 Mezi výkonné akce lze vložit čekání - to zdrží následující akce v sekvenci. Může se jím např. zařídit předzvánění u přejezdu apod. Čekání se provede příkazem
 <blockquote><pre>
 WAT:x
 </pre></blockquote>
 kde "x" je doba prodlevy v milisekundách. Akce následující v sekvenci po <code>WAT</code> se začnou provádět až po vypršení uvedeného času.
 
+=Zálohování konfigurace=
+Veškeré provedené nastavení se vypíše příkazem
+DMP
+nastavení se vypíše jako posloupnost příkazů, které, jsou-li provedené na "čistém" ServoPointu po resetu, nastavení obnoví. Doporučuji, poté, co vytvoříte část nastavení, nakalibrujete serva atd atd. si nastavení vypsat a uložit na PC do textového souboru, případně vytisknout. Zdatnější jedinci mohou textový soubor i verzovat např. pomocí Gitu.
+
+Po výmazu (příkaz CLR), nebo jiném poškození či výměně Arduina můžete původní nastavení obnovit tím, že do okna terminálu ovládajícího ServoPoint vepíšete (vykopírujete) uloženou posloupnost příkazů.
+
+POZOR - ServoPoint má poměrně malý vstupní buffer (úspora RAM). Doporučuji nastavení kopírovat do terminálu po 3-5 řádcích, aby nedošlo k oříznutí textu.
+
+VELKÝ POZOR: Upgrade software mohou zahrnovat změny formátu dat v EEPROM. V takovém případě se EEPROM při startu Arduina vyčistí - při upgrade SW určitě udělejte nejprve zálohu nastavení.
 
 = Složitější akce, podmínky =
 V ServoPointu je několik "programátorských" akcí, které umožňují vytvářet složitější kombinace. Jejich použití je volitelné, pro pokročilejší uživatele - a mnohem méně "vyzkoušené". 
