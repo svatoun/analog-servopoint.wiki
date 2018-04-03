@@ -102,9 +102,9 @@ Po '''dokončení''' pohybu serva se opraví výstup ohlasu, je-li pro servo nas
 
 Příklady:
 <blockquote><pre>
-MOV:1:R
-MOV:2:L
-MOV:3:150
+ MOV:1:R
+ MOV:2:L
+ MOV:3:150
 </blockquote></pre>
 Nastaví nejprve servo 1 do pravé polohy (zkonfiurované předtím příkazem <code>RNG</code>), pak servo 2 do levé polohy a nakonec nastaví servo 3 na úhel 150 stupňů.
 
