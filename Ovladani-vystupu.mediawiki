@@ -3,7 +3,7 @@
 == Zapnutí a vypnutí ==
 K zapnutí a vypnutí slouží příkaz
 <blockquote><pre>
-OUT:x:skv
+OUT:x:s
 OUT:x:T
 </pre></blockquote>
 kde "x" je číslo výstupu (1-63) a "s" představuje stav. Základní stavy jsou
