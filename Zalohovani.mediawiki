@@ -1,9 +1,11 @@
 =Zálohování konfigurace=
 Veškeré provedené nastavení se vypíše příkazem
+<blockquote>
 DMP
+</blockquote>
 nastavení se vypíše jako posloupnost příkazů, které, jsou-li provedené na "čistém" ServoPointu po resetu, nastavení obnoví. Doporučuji, poté, co vytvoříte část nastavení, nakalibrujete serva atd atd. si nastavení vypsat a uložit na PC do textového souboru, případně vytisknout. Zdatnější jedinci mohou textový soubor i verzovat např. pomocí Gitu.
 
-Po výmazu (příkaz CLR), nebo jiném poškození či výměně Arduina můžete původní nastavení obnovit tím, že do okna terminálu ovládajícího ServoPoint vepíšete (vykopírujete) uloženou posloupnost příkazů.
+Po výmazu (příkaz <code>CLR</code>), nebo jiném poškození či výměně Arduina můžete původní nastavení obnovit tím, že do okna terminálu ovládajícího ServoPoint vepíšete (vykopírujete) uloženou posloupnost příkazů.
 
 '''POZOR''' - ServoPoint má poměrně malý vstupní buffer (úspora RAM). Doporučuji nastavení kopírovat do terminálu po 3-5 řádcích, aby nedošlo k oříznutí textu.
 
