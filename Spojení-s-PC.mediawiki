@@ -1,4 +1,4 @@
-= Propojení =
+=Propojení =
 Nastavení ServoPointu se provádí pomocí počítačového terminálu pomocí USB kabelu. Arduino Nano má na desce miniUSB konektor, který se připojí k počítači a programy např. Minicom (Linux) nebo Hyperterminál (Windows) je možné ServoPoint ovládat a nastavovat. Při připojení kabelu, nebo spuštění komunikačního programu '''může dojít k resetu''' Arduina - nejedná se o závadu. Arduino má samostatné napájení z desky, po odpojení USB kabelu zůstává v činnosti.
 
 = Komunikační programy =
