@@ -39,7 +39,7 @@ DEF:1:+:N
 Reakce na tlačítko 1, jeho stisk (+), nečekáme na dokončení.
 
 == Přidávání akcí ==
-Po úvodním příkazu DEF se *všechny* příkazy zaznamenají jako akce do příkazové sekvence. Vypíše-li příkaz chybu, nezaznamená se. Počet akcí je omezen na 16. Zadaná příkaz se ihned provede - netýká se příkazů čekání a řízení. Záznam se ukončí příkazem 
+Po úvodním příkazu DEF se '''všechny''' příkazy zaznamenají jako akce do příkazové sekvence. Vypíše-li příkaz chybu, nezaznamená se. Počet akcí je omezen na 16. Zadaná příkaz se ihned provede - netýká se příkazů čekání a řízení. Záznam se ukončí příkazem 
 <blockquote>
 FIN
 </blockquote>
