@@ -1,14 +1,11 @@
-Analogový "ServoPoint" - ovládání (nejen) modelářských servo pro analogová kolejiště. 
+Analogový "ServoPoint" - ovládání (nejen) modelářských servo pro analogová kolejiště. První, ale funkční prototyp vypadá takto:
 [[servopoint-board.jpg|alt=Servpoint board]]
+Rozměry desky jsou cca 90 x 78mm. Existuje novější návrh desky, který namísto pinové lišty pro spínané výstupy už obsahuje šroubovací svorky a méně drátových propojek.
 
 
-
-= Použití zařízení =
+= Použití =
 
 ServoPoint je jednoduchá deska navržená pro analogově řízená kolejiště jako koncový "akční" člen, který ovládá servo motorky a jiné příslušenství v modelu kolejiště. Připojuje se pod desku modelu, co nejblíže k ovládaným servům. Jádrem ServoPointu je '''Arduino Nano''', které obstarává veškeré řídící funkce; Arduino Nano má také přímo vyvedený '''USB konektor''', který se používá pro konfiguraci a diganostiku ServoPointu.
-
-= Upozornění =
-Funkce a postupy uvedené v tomto návodu jsem zkoušel. Konec konců potřebuji rozhýbat vlastní kolejiště. Může se ale stát, že zejména nějaké kombinace (např. ohlas serva v případě zrušení pohybu před jeho dokončením) nejsou dobře definované - jinými slovy ovládácí software '''může mít chyby''' nebo nemusí všechny kombinace stavů vyhodnotit použitelným způsobem. Buďte prosím tolerantní.
 
 = Napájení =
 
