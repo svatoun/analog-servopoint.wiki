@@ -1,5 +1,7 @@
 Analogový "ServoPoint" - ovládání (nejen) modelářských servo pro analogová kolejiště. 
 
+[[Image:servpoint-board.jpg|ServoPoint]]
+
 = Použití zařízení =
 
 ServoPoint je jednoduchá deska navržená pro analogově řízená kolejiště jako koncový "akční" člen, který ovládá servo motorky a jiné příslušenství v modelu kolejiště. Připojuje se pod desku modelu, co nejblíže k ovládaným servům. Jádrem ServoPointu je '''Arduino Nano''', které obstarává veškeré řídící funkce; Arduino Nano má také přímo vyvedený '''USB konektor''', který se používá pro konfiguraci a diganostiku ServoPointu.
