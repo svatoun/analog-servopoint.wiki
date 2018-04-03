@@ -1,0 +1,25 @@
+= Čekání =
+Mezi výkonné akce lze vložit čekání - to zdrží následující akce v sekvenci. Může se jím např. zařídit předzvánění u přejezdu apod. Čekání se provede příkazem
+<blockquote><pre>
+WAT:x
+</pre></blockquote>
+kde "x" je doba prodlev. Akce následující v sekvenci po <code>WAT</code> se začnou provádět až po vypršení uvedeného času.
+
+'''Pozor''': Z důvodu úspory místa při ukládání se čas zaznamenává velmi podivným způsobem - pro delší časy se ukládá s menší přesností: 50ms, 500ms, 1s, 5s a 10s.
+
+{|
+!Rozsah !! Jednotka !! Nejdelší čas
+|-
+| 0-20 !! 50ms !! 1 sec 
+|-
+| 20-40 !! 500ms !! 10 sec
+|-
+| 40-60 !! 1s !! 30 sec
+|-
+| 60-120 !! 5s !! 5min 
+|-
+| 120-254 !! 10s !! cca 22min
+|}
+
+
+
