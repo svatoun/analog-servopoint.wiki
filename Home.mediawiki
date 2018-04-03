@@ -40,3 +40,7 @@ Spínání výstupů pomocí tranzistorového pole - výstupy mají otevřený k
 Některé funkce ServoPointu jsou vyvedené na pinové konektory a slouží k zapojení rozšiřujících desek. Vyvedené jsou řídící piny posuvného registru vč. TTL napájení, spínané napěťové výstupy pro napájení servo a PWM k jejich ovládání. Tlačítkový vstup je vyveden včetně TTL napájení pro případnou další logiku.
 
 Možnosti rozšiřujících desek budou popsané dále.
+
+= Další informace =
+1. [Spojení s PC|Spojeni-s-PC]: Připojení PC, jak zadávat příkazy
+2. [Přiřazení funkce tlačítku|Prirazeni-funkce-tlacitku]
