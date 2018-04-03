@@ -1,4 +1,5 @@
 Analogový "ServoPoint" - ovládání (nejen) modelářských servo pro analogová kolejiště. První, ale funkční prototyp vypadá takto:
+
 [[servopoint-board.jpg|alt=Servpoint board]]
 Rozměry desky jsou cca 90 x 78mm. Existuje novější návrh desky, který namísto pinové lišty pro spínané výstupy už obsahuje šroubovací svorky a méně drátových propojek.
 
