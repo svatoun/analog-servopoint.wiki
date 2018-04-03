@@ -1,5 +1,5 @@
 Analogový "ServoPoint" - ovládání (nejen) modelářských servo pro analogová kolejiště. 
-[[https://github.com/svatoun/analog-servopoint.wiki/raw/master/servopoint-board.jpg|alt=Servpoint board]]
+[[servopoint-board.jpg|alt=Servpoint board]]
 
 
 
