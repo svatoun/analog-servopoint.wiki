@@ -94,6 +94,12 @@ kde "x" je číslo serva (1-8) a "p" je poloha. Poloha může být
 * R - úhel pravé polohy nastavený příkazem RNG
 * konkrétní úhel, kam se má páka serva nastavit.
 
+<blockquote><pre>
+ MOV:1:R
+ MOV:2:L
+ MOV:3:150
+</blockquote></pre>
+
 V zapojení desky ServoPoint jsou vyvedené 2 řídící PWM signály pro serva, znamená to, že některé dvojice serv se mohou pohybovat zároveň. Jde o dvojice <code>1,2 - 3,4 - 5,6 a 7,8</code>. Pokud se spustí pohyb jednoho serva z dvojice bez čekání na dokončení, a spustí se druhé servo z dvojice, začne se pohybovat okamžitě. Pokud se vykonají akce ke spuštění serv mimo určené dvojice, čeká se vždy na uvolnění signálu (dokončení pohybu serva). Potřebujete-li pohybovat servy zároveň, musíte jejich zapojení podřídit uspořádání do dvojic.
 
 Pokud není možné servem hýbat (servo mimo pár je nyní v pohybu), akce zablokuje svou sekvenci až do doby uvolnění servo výstupu - a to i v případě, že se na dokončování akcí nečeká.
