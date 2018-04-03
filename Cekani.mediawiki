@@ -10,15 +10,15 @@ kde "x" je doba prodlev. Akce následující v sekvenci po <code>WAT</code> se z
 {|
 !Rozsah !! Jednotka !! Nejdelší čas
 |-
-| 0-20 !! 50ms !! 1 sec 
+| 0-20 || 50ms || 1 sec 
 |-
-| 20-40 !! 500ms !! 10 sec
+| 20-40 || 500ms || 10 sec
 |-
-| 40-60 !! 1s !! 30 sec
+| 40-60 || 1s || 30 sec
 |-
-| 60-120 !! 5s !! 5min 
+| 60-120 || 5s || 5min 
 |-
-| 120-254 !! 10s !! cca 22min
+| 120-254 || 10s || cca 22min
 |}
 
 
