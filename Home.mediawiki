@@ -42,5 +42,5 @@ Některé funkce ServoPointu jsou vyvedené na pinové konektory a slouží k za
 Možnosti rozšiřujících desek budou popsané dále.
 
 = Další informace =
-1. [[Spojení s PC|Spojeni-s-PC]]: Připojení PC, jak zadávat příkazy
-2. [[Přiřazení funkce tlačítku|Prirazeni-funkce-tlacitku]]
+# [[Spojení s PC|Spojeni-s-PC]]: Připojení PC, jak zadávat příkazy
+# [[Přiřazení funkce tlačítku|Prirazeni-funkce-tlacitku]]
