@@ -1,4 +1,4 @@
-Analogový "ServoPoint" - ovládání (nejen) modelářských servo pro analogová kolejiště 
+=Analogový "ServoPoint" - ovládání (nejen) modelářských servo pro analogová kolejiště=
 
 = Použití zařízení =
 
