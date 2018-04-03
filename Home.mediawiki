@@ -5,9 +5,7 @@ Analogový "ServoPoint" - ovládání (nejen) modelářských servo pro analogov
 ServoPoint je jednoduchá deska navržená pro analogově řízená kolejiště jako koncový "akční" člen, který ovládá servo motorky a jiné příslušenství v modelu kolejiště. Připojuje se pod desku modelu, co nejblíže k ovládaným servům. Jádrem ServoPointu je '''Arduino Nano''', které obstarává veškeré řídící funkce; Arduino Nano má také přímo vyvedený '''USB konektor''', který se používá pro konfiguraci a diganostiku ServoPointu.
 
 = Upozornění =
-Funkce a postupy uvedené v tomto návodu jsem zkoušel. Konec konců potřebuji rozhýbat vlastní kolejiště. Může se ale stát, že zejména nějaké kombinace (např. ohlas serva v případě zrušení pohybu před jeho dokončením) nejsou dobře definované - jinými slovy ovládácí software '''může mít chyby''' nebo nemusí všechny kombinace stavů vyhodnotit použitelným způsobem. Vyjma SW chyb v obsluze tlačítek, kdy se přepínají I/O piny Arduina mezi stavy IN a OUT prakticky nemůže dojít ke zničení HW - ač vyloučit to nelze. Buďte tedy tolerantní.
-
-Výtvor nakonec obsahuje "jen" software, dá se upravit, a Vy si můžete do už hotových a zastavěných obvodů nahrát opravenou verzi. V případě, že zjistíte vadnou funkci - použijte e-mail, nebo hlášení chyb zde na Githubu. Další uživatelé Vám poděkují - buďto tím, že nebudou zbytečně pátrat "jak na to", nebo tím, že se na chybu přijde a opraví se.
+Funkce a postupy uvedené v tomto návodu jsem zkoušel. Konec konců potřebuji rozhýbat vlastní kolejiště. Může se ale stát, že zejména nějaké kombinace (např. ohlas serva v případě zrušení pohybu před jeho dokončením) nejsou dobře definované - jinými slovy ovládácí software '''může mít chyby''' nebo nemusí všechny kombinace stavů vyhodnotit použitelným způsobem. Buďte prosím tolerantní.
 
 = Napájení =
 
@@ -39,7 +37,7 @@ Spínání výstupů pomocí tranzistorového pole - výstupy mají otevřený k
 == Řídící výstupy ==
 Některé funkce ServoPointu jsou vyvedené na pinové konektory a slouží k zapojení rozšiřujících desek. Vyvedené jsou řídící piny posuvného registru vč. TTL napájení, spínané napěťové výstupy pro napájení servo a PWM k jejich ovládání. Tlačítkový vstup je vyveden včetně TTL napájení pro případnou další logiku.
 
-Možnosti rozšiřujících desek budou popsané dále.
+Možnosti rozšiřujících desek budou popsané samostatně.
 
 = Další informace =
 # [[Spojeni-s-PC|Spojení s PC]]: Připojení PC, jak zadávat příkazy
