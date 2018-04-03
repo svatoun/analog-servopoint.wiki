@@ -83,13 +83,6 @@ SFB:2:0
 </blockquote>
 Zruší ohlas serva 2.
 
-
-<blockquote><pre>
- MOV:1:R
- MOV:2:L
- MOV:3:150
-</blockquote></pre>
-
 == Pohyb serva ==
 Pohyb serva nařídí příkaz
 <blockquote><pre>
@@ -112,6 +105,6 @@ Příklady:
  MOV:1:R
  MOV:2:L
  MOV:3:150
-</blockquote></pre>
+</pre></blockquote>
 Nastaví nejprve servo 1 do pravé polohy (zkonfiurované předtím příkazem <code>RNG</code>), pak servo 2 do levé polohy a nakonec nastaví servo 3 na úhel 150 stupňů.
 
