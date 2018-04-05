@@ -39,6 +39,6 @@ Jako příklad (podrobnosti viz dále) uvádím příkaz pro zapnutí spínanéh
 OUT:1:1
 MOV:1:L
 MOV:1:R
-<pre></blockquote>
+</pre></blockquote>
 Po odeslání ENTER se rozsvítí zmíněná dioda, na výpisu příkazu INF se objeví u stavu výstupů na první pozici (výstup č.1) jednička.
 
