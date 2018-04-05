@@ -32,7 +32,7 @@ Nejjednodušší příkazy jsou
 ;DMP
 : vypíše veškerá nastavení v příkazové formě
 
-[[zadani-prikazu.png|alt=Zadani prikazu]]
+[[zadani-prikazu.jpg|alt=Zadani prikazu]]
 
 Jako příklad (podrobnosti viz dále) uvádím příkaz pro zapnutí spínaného výstupu 1, který se zároveň zobrazuje na diodě vestavěné do desky Arduina:
 <blockquote>
