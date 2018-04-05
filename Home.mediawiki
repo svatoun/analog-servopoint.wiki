@@ -19,7 +19,7 @@ Hlavní vstup ovládání je navžen po použití až 16
 * mžikových spínačů
 * tlačítek
 * přepínačů
-ServoPoint reaguje vždy na '''změnu''' stavu vstupu. Tlačítka (přepínače) předpokládá uspořádaná do matice 4x4 - viz [[zapojeni-klavesnice|Zapojení klávesnice]] - je to sice složitější na zapojení, ale pro 16 tlačítek (přepínačů) vyžaduje jenom 8 drátů - je možné použít např. kabel počítačové LAN (UTP).
+ServoPoint reaguje vždy na '''změnu''' stavu vstupu. Tlačítka (přepínače) předpokládá uspořádaná do matice 4x4 (viz [[zapojeni-klavesnice|Zapojení klávesnice]]) - je to sice složitější na zapojení, ale pro 16 tlačítek (přepínačů) vyžaduje jenom 8 drátů - je možné použít např. kabel počítačové LAN (UTP).
 
 Řádky a sloupce tlačítek se připojují dutinkovou lištou na hřebínkové konektory <code>ROWS</code> a <code>COLS</code> - viz obrázek níže.
 
