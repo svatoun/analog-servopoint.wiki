@@ -23,6 +23,8 @@ ServoPoint reaguje vždy na '''změnu''' stavu vstupu. Tlačítka (přepínače)
 
 Řádky a sloupce tlačítek se připojují dutinkovou lištou na hřebínkové konektory <code>ROWS</code> a <code>COLS</code> - viz obrázek níže.
 
+[[konektory.jpg|alt=Konektory]]
+
 = Výstupy =
 
 == Výstupy pro serva ==
