@@ -9,7 +9,7 @@ Příkazy se zadávají z klávesnice počítače (PC, notebook, ...) prostředn
 * rychlost přenosu 57600bit/s
 * 1 stop bit
 * bez parity
-Pro Windows může být nutné použít čínské ovladače pro neorigiální Arduina - viz např. zde (TBD).
+Pro Windows může být nutné použít čínské ovladače pro neorigiální Arduina - viz např. zde [https://havel.mojeservery.cz/ovladace-usb-serioveho-portu-s-cipsetem-ch340ch341-a-arduino-klony|OVLADAČE USB SERIOVÉHO PORTU S ČIPSETEM CH340/CH341 A ARDUINO KLONY]
 
 Program minicom spustíme jako 
 minicom -D /dev/ttyUSBxxx -b57600
