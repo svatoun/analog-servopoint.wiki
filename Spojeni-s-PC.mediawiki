@@ -40,5 +40,5 @@ OUT:1:1
 MOV:1:L
 MOV:1:R
 </pre></blockquote>
-Po odeslání ENTER se rozsvítí zmíněná dioda, na výpisu příkazu INF se objeví u stavu výstupů na první pozici (výstup č.1) jednička.
+Po odeslání ENTER se rozsvítí zmíněná dioda, na výpisu příkazu INF se objeví u stavu výstupů na první pozici (výstup č.1) jednička. Další dva povely zahýbou pákou serva mezi do levé a do pravé polohy.
 
