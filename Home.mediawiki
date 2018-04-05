@@ -19,20 +19,18 @@ Hlavní vstup ovládání je navžen po použití až 16
 * mžikových spínačů
 * tlačítek
 * přepínačů
-ServoPoint reaguje vždy na '''změnu''' stavu vstupu. Tlačítka předpokládá uspořádaná do matice 4x4 - to je jednak vynucené počtem I/O pinů použitého Arduina, jednak to omezuje množství vodičů mezi ovládacím pultem a modelem (ServoPointem). Je-li tlačítek méně, použije se matice jen částečně osazená (diody nemusí být). U přepínačů je zpravidla využitá pouze jedna poloha, po přepnutí do opačné polohy se pak vstup posuzuje jako nesepnutý. 
-
-Tlačítka v matici mohou být doplněna diodami, aby nedocházelo k falešným detekcím "duchům" při stisku více tlačítek najednou. Použijí-li se spínače s aretací, nebo dvoupólové přepínače, je použití diod '''nezbytné''', neboť je typicky více přepínačů v klidovém stavu sepnutých. Dioda může být libovolná (1N4148, ...), vstup pracuje s úrovněmi a proudy TTL.
-
-Je možné zapojit '''oba''' výstupy přepínače a získat tak dvojici vzájemně se doplňujících spínacích vstupů (vždy jeden zapnutý), avšak musí se dávat pozor na zapojení přpínače do matice, v obvodu obou spínaných pólů byla vždy dioda.
+ServoPoint reaguje vždy na '''změnu''' stavu vstupu. Tlačítka (přepínače) předpokládá uspořádaná do matice 4x4 - viz [[zapojeni-klavesnice|Zapojení klávesnice]] - je to sice složitější na zapojení, ale pro 16 tlačítek (přepínačů) vyžaduje jenom 8 drátů - je možné použít např. kabel počítačové LAN (UTP).
 
 Řádky a sloupce tlačítek se připojují dutinkovou lištou na hřebínkové konektory <code>ROWS</code> a <code>COLS</code> - viz obrázek níže.
 
 = Výstupy =
 
 == Výstupy pro serva ==
-Na desce ServoPointu je osazeno 8 3pinových standardních konektorů pro připojení modelářských serv. Serva můžete zapojit pomocí běžných připojovacích kabelů a prodlužovaček. Napětí napájení serv je řiditelné potenciometrem P1, v rozsahu cca 3,5 - 6,5V; vyšší napětí je možné jiným osazením odporů v regulátoru - rozdíl napájecího napětí serv a arduina však nesmí přesáhnout velikost napětí Vgs u použitých MOSFET tranzistorů. Bežná 9g mikroserva (TowerPRO, ...) vystačí s napájením 5-6V. MOSFET tranzistory uvedené v návrhu mohou spínat poměrně velké proudy, měly by fungovat do cca +7V napájecího napětí pro serva.
+Na desce ServoPointu je osazeno 8 3pinových standardních konektorů pro připojení modelářských serv. Serva můžete zapojit pomocí běžných připojovacích kabelů a prodlužovaček. Napětí napájení serv je řiditelné potenciometrem P1, v rozsahu cca 3,5 - 6,5V; podrobnosti viz [[napajeni-serv|Napájení serv]].
 
+== Potlačení zákmitů serva ==
 Po připojení ServoPointu ke zdroji napětí řídí Arduino zapínání napětí do jednotlivých serv tak, aby nedocházelo k velkým proudovým špičkám a zákmitům páky serva. Serva se spínají postupně s tím, že se při zapnutí již generuje řídící signál odpovídající poslední známé poloze. Typicky tak páka kmitne pouze kolem nastavené polohy cca 1mm, a opět se nastaví na původní místo. 
+Serva kmitnou pouze při zapnutí, během provozu zůstávají v klidu. Doporučuji však serva odrušit (viz [[http://www.lokopin.wz.cz/digital/serva_odruseni.htm|Lokopin - Serva - odrušení]], [[http://pojezdy.eu/eshop/serva-prestavniky/1169-odrusovaci-filtr-pro-serva-41.html|Pojezdy.eu - odrušovací filtr]].
 
 == Výstupy pro spínané příslušenství ==
 ServoPoint může spínat příslušenství, a to jak TTL, tak jiné napěťové úrovně. Na desce ServoPointu je vyvedeno 8 výstupů do šroubovacích svorek. Spínané napětí je volitelné jumperem na konektoru Jx - buďto 5V, nebo napájecí napětí přivedené do ServoPointu. Výstup 5V se dá zatížit celkově max. 1A. Napětí pro všechny spínané obvody na desce je stejné (5V / napájecí). 
