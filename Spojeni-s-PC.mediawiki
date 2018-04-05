@@ -1,7 +1,7 @@
 =Propojení =
 Nastavení ServoPointu se provádí pomocí počítačového terminálu pomocí USB kabelu. Arduino Nano má na desce miniUSB konektor, který se připojí k počítači a programy např. Minicom (Linux) nebo Hyperterminál (Windows) je možné ServoPoint ovládat a nastavovat. 
 
-Při připojení kabelu, nebo spuštění komunikačního programu '''může dojít k resetu''' Arduina - nejedná se o závadu. Arduino má samostatné napájení z desky, po odpojení USB kabelu zůstává v činnosti. Pokud USB kabel vypojíte a opět zapojíte, může se Arduino rozpoznat jaké jiné COM (ttyUSB) zařízení. 
+Při připojení kabelu, nebo spuštění komunikačního programu '''může dojít k resetu''' Arduina - nejedná se o závadu. Arduino má samostatné napájení z desky, po odpojení USB kabelu zůstává v činnosti. Pokud USB kabel vypojíte a opět zapojíte, může se Arduino rozpoznat jaké jiné <code>COM</code> (ttyUSB) zařízení. 
 
 = Komunikační programy =
 
@@ -9,11 +9,13 @@ Příkazy se zadávají z klávesnice počítače (PC, notebook, ...) prostředn
 * rychlost přenosu 57600bit/s
 * 1 stop bit
 * bez parity
-Pro Windows může být nutné použít čínské ovladače pro neorigiální Arduina - viz např. zde [https://havel.mojeservery.cz/ovladace-usb-serioveho-portu-s-cipsetem-ch340ch341-a-arduino-klony|OVLADAČE USB SERIOVÉHO PORTU S ČIPSETEM CH340/CH341 A ARDUINO KLONY]
+Pro Windows může být nutné použít čínské ovladače pro neorigiální Arduina - viz např. [https://havel.mojeservery.cz/ovladace-usb-serioveho-portu-s-cipsetem-ch340ch341-a-arduino-klony|OVLADAČE USB SERIOVÉHO PORTU S ČIPSETEM CH340/CH341 A ARDUINO KLONY]
 
 Program minicom spustíme jako 
+<blockquote>
 minicom -D /dev/ttyUSBxxx -b57600
-kde "ttyUSBxxx" je příslušný emulovaný sériový port.
+</blockquote>
+kde <code>ttyUSBxxx</code> je příslušný emulovaný sériový port.
 
 Je vhodné vypnout "místní echo", arduino opakuje na výstupu přijaté znaky. Po nastavení komunikačního portu pro jistotu resetujte Arduino tlačítkem - terminál by měl vypsat nějaké statistiky.
 
