@@ -30,7 +30,7 @@ Na desce ServoPointu je osazeno 8 3pinových standardních konektorů pro připo
 
 == Potlačení zákmitů serva ==
 Po připojení ServoPointu ke zdroji napětí řídí Arduino zapínání napětí do jednotlivých serv tak, aby nedocházelo k velkým proudovým špičkám a zákmitům páky serva. Serva se spínají postupně s tím, že se při zapnutí již generuje řídící signál odpovídající poslední známé poloze. Typicky tak páka kmitne pouze kolem nastavené polohy cca 1mm, a opět se nastaví na původní místo. 
-Serva kmitnou pouze při zapnutí, během provozu zůstávají v klidu. Doporučuji však serva odrušit (viz [http://www.lokopin.wz.cz/digital/serva_odruseni.htm Lokopin - Serva - odrušení], [http://pojezdy.eu/eshop/serva-prestavniky/1169-odrusovaci-filtr-pro-serva-41.html Pojezdy.eu - odrušovací filtr].
+Serva kmitnou pouze při zapnutí, během provozu zůstávají v klidu. Doporučuji však serva odrušit (viz [http://www.lokopin.wz.cz/digital/serva_odruseni.htm Lokopin - Serva - odrušení], [http://pojezdy.eu/eshop/serva-prestavniky/1169-odrusovaci-filtr-pro-serva-41.html Pojezdy.eu - odrušovací filtr]).
 
 == Výstupy pro spínané příslušenství ==
 ServoPoint může spínat příslušenství, a to jak TTL, tak jiné napěťové úrovně. Na desce ServoPointu je vyvedeno 8 výstupů do šroubovacích svorek. Spínané napětí je volitelné jumperem na konektoru Jx - buďto 5V, nebo napájecí napětí přivedené do ServoPointu. Výstup 5V se dá zatížit celkově max. 1A. Napětí pro všechny spínané obvody na desce je stejné (5V / napájecí). 
