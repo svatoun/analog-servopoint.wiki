@@ -6,20 +6,23 @@ Rozměry desky jsou cca 90 x 78mm. Existuje novější návrh desky, který nam�
 
 = Použití =
 
-ServoPoint je jednoduchá elektronika navržená pro analogově řízená kolejiště. Nevyžaduje žádnou digitální centrálu, ani PC k vlastnímu provozu a ježdění. Ovládá především servo motorky, může však spínat LEDky, relé, elektromagnetické přestavníky, ... Připojuje se pod desku modelu, co nejblíže k ovládaným servům. 
+ServoPoint je jednoduchá deska navržená pro analogově řízená kolejiště. Nevyžaduje žádnou digitální centrálu, ani PC k vlastnímu provozu a ježdění. Ovládá především servo motorky, může však spínat LEDky, relé, elektromagnetické přestavníky, ... 
+
+Připojuje se pod desku modelu, co nejblíže k ovládaným servům. Za provozu se ovládá spínači, přepínači, tlačítky.
 
 Jádrem <code>ServoPointu</code> je '''Arduino Nano''', které obstarává veškeré řízení; Arduino Nano má také přímo vyvedený '''USB konektor''' - ServoPoint se nastavuje pomocí PC (notebook, tablet) připojeného přes USB kabel. Pomocí PC jde také vypsat, případně zálohovat nastavení.
 
 = Napájení =
 
-ServoPoint je možné napájet napětím 5-12V stejnosměrných, napájecí napětí se volí podle potřeb spínaného příslušenství a  serv. ServoPoint obsahuje jednoduchý stabilizátor napětí pro potřeby elektornické části, Arduino má vlastní regulátor. POZOR ! ServoPoint obsahuje jen jednoduchou ochranu proti přepólování, nemá usměrňovač. Nezapojujte jej na zdroj střídavého napětí. 
+ServoPoint je možné napájet napětím 5-12V stejnosměrných, napájecí napětí se volí podle potřeb spínaného příslušenství a  serv. ServoPoint obsahuje jednoduchý stabilizátor napětí pro potřeby elektornické části, Arduino má vlastní regulátor. '''POZOR''' ! ServoPoint obsahuje jen jednoduchou ochranu proti přepólování, nemá usměrňovač. Nezapojujte jej na zdroj střídavého napětí. 
 
 = Vstupy =
 Hlavní vstup ovládání je navžen po použití až 16
 * mžikových spínačů
 * tlačítek
 * přepínačů
-ServoPoint reaguje vždy na '''změnu''' stavu vstupu. Tlačítka (přepínače) předpokládá uspořádaná do matice 4x4 (viz [[zapojeni-klavesnice|Zapojení klávesnice]]) - je to sice složitější na zapojení, ale pro 16 tlačítek (přepínačů) vyžaduje jenom 8 drátů - je možné použít např. kabel počítačové LAN (UTP).
+ServoPoint reaguje vždy na '''změnu''' stavu vstupu. Tedy může reagovat na stisk tlačítka nebo jeho uvolnění (u přepínače na přepnutí do obou jeho poloh). Může reagovat i na '''obojí''', tedy při stisku provést nějakou akci a při uvolnění tlačíka jinou.
+Tlačítka (přepínače) předpokládá uspořádaná do matice 4x4 (viz [[zapojeni-klavesnice|Zapojení klávesnice]]) - je to sice složitější na zapojení, ale pro 16 tlačítek (přepínačů) vyžaduje jenom 8 drátů - je možné použít např. kabel počítačové LAN (UTP).
 
 Řádky a sloupce tlačítek se připojují dutinkovou lištou na hřebínkové konektory <code>ROWS</code> a <code>COLS</code> - viz obrázek níže.
 
@@ -31,7 +34,7 @@ ServoPoint reaguje vždy na '''změnu''' stavu vstupu. Tlačítka (přepínače)
 Na desce ServoPointu je osazeno 8 3pinových standardních konektorů pro připojení modelářských serv. Serva můžete zapojit pomocí běžných připojovacích kabelů a prodlužovaček. Napětí napájení serv je řiditelné potenciometrem P1, v rozsahu cca 3,5 - 6,5V; podrobnosti viz [[napajeni-serv|Napájení serv]].
 
 == Potlačení zákmitů serva ==
-Po připojení ServoPointu ke zdroji napětí řídí Arduino zapínání napětí do jednotlivých serv tak, aby nedocházelo k velkým proudovým špičkám a zákmitům páky serva. Serva se spínají postupně s tím, že se při zapnutí již generuje řídící signál odpovídající poslední známé poloze. Typicky tak páka kmitne pouze kolem nastavené polohy cca 1mm, a opět se nastaví na původní místo. 
+Po připojení ServoPointu ke zdroji napětí řídí Arduino zapínání napětí do jednotlivých serv tak, aby nedocházelo k velkým proudovým špičkám a zákmitům páky serva. Serva se spínají postupně s tím, že se při zapnutí již generuje řídící signál odpovídající poslední známé poloze. '''Typicky tak páka kmitne pouze kolem nastavené polohy cca 1mm''', a opět se nastaví na původní místo. 
 Serva kmitnou pouze při zapnutí, během provozu zůstávají v klidu. Doporučuji však serva odrušit (viz [http://www.lokopin.wz.cz/digital/serva_odruseni.htm Lokopin - Serva - odrušení], [http://pojezdy.eu/eshop/serva-prestavniky/1169-odrusovaci-filtr-pro-serva-41.html Pojezdy.eu - odrušovací filtr]).
 
 == Výstupy pro spínané příslušenství ==
