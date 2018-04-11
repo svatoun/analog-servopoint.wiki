@@ -1,8 +1,13 @@
 = Přiřazení funkce tlačítku =
 
-Tlačítka jsou číslovaná 1..16, podle polohy v tlačítkové matici. Jako pokyn k činnosti se bere '''změna''' sepnutého stavu tlačítka, tedy sepnutí i rozepnutí. Každý taková pokyn může spustit jednu nebo více *sekvencí* činností - akcí. Nemusí spustit nic - např. rozepnutí tlačítka, které na 100 sekund rozsvítí lampy nemusí mít přiřazenou žádnou činnost.
+Tlačítka jsou číslovaná 1..16, podle polohy v tlačítkové matici. Jako pokyn k činnosti se bere '''změna''' sepnutého stavu tlačítka, tedy sepnutí i rozepnutí. Každý taková pokyn může spustit jednu nebo více '''sekvencí''' činností - akcí. Nemusí spustit nic - např. rozepnutí tlačítka, které na 100 sekund rozsvítí lampy nemusí mít přiřazenou žádnou činnost.
 
-Každá '''definice''' má své číslo, může jich být max. 63. Zadáním již použitého čísla definice se stará definice '''přepíše''' nově zadanými údaji pro spuštění a novou sekvencí akcí. 
+Jednotlivé sekvence se musejí nejprve do ServoPointu zapsat. Každá '''definice''' sekvence má své číslo, může jich být max. 63. Zadáním již použitého čísla definice se stará definice '''přepíše''' nově zadanými údaji pro spuštění a novou sekvencí akcí. 
+
+Při stisku či rozepnutí tlačítka (přepnutí přepínače) se vyhledají '''všechny''' definice pro dané tlačítko (přepínač) a novou polohu, a jejich akce se začnou provádět v tom pořadí, jak byly zapsané při konfiguraci.
+
+==Zápis definice==
+Definici sekvence zahájíme příkazem
 <blockquote><code>
    DEF:x:y
 </code></blockquote>
@@ -14,7 +19,7 @@ kde "x" je pořadové číslo tlačítka a "y" je způsob reakce na něj. Zákla
 ;u,o,0,-
 : (up, open) reakce na *rozepnutí*, provedou se stanovené akce
 
-Protože např. přepínač (typicky) pákou signalizuje polohu a jinak jen ovládané zařízení zapíná a vypíná, nebo přepíná mezi 2 stavy, je zavadený speciální režim provádění "reverz", který při '''rozepnutí''' tlačítka provede akce s "opačným" efektem:
+Protože např. přepínač (typicky) pákou signalizuje polohu a jinak jen ovládané zařízení zapíná a vypíná, nebo přepíná mezi 2 stavy, je zavadený speciální režim provádění "reverz", který při '''rozepnutí''' tlačítka provede akce s ''opačným'' efektem:
 * pro každou akci OUT (on, off, blik) příslušný výstup '''vypne'''
 * pro posun serva L nebo R provede posun do opačné polohy
 * akce WAT a řídící povely (viz dále) se ignorují
@@ -24,11 +29,11 @@ Tyto zvláštní režimy nařídíme pomocí:
 ;T
 : "toggle". Změna stavu tlačítka provede akce. 
 ;A
-: sepnutí tlačítka provede akce. Rozepnutí provádění přeruší, ale nevrátí zpět.
+: sepnutí tlačítka provede akce. Rozepnutí provádění přeruší, ale nevrátí nic zpět, serva a výstupy zůstanou jak byly v okamžiku přerušení.
 ;B 
-: sepnutí tlačítka provede akce. Rozepnutí tlačítka provede reverz. Ideální pro přepínače.
+: sepnutí tlačítka provede akce. Rozepnutí tlačítka provede '''reverz'''. Ideální pro přepínače.
 ;R
-: První sepnutí tlačítka provede akce. Druhé sepnutí provede "reverz". Rozepnutí tlačítka se ignoruje. Vhodné pro situace, kdy se jedním stiskem něco provede a druhým stiskem totéž zruší.
+: První sepnutí tlačítka provede akce. Druhé sepnutí provede '''reverz'''. Rozepnutí tlačítka se ignoruje. Vhodné pro situace, kdy se jedním stiskem něco provede a druhým stiskem totéž zruší.
 
 Akce v sekvenci se zpracovávají jedna po druhé - pokud nějaká akce běží delší dobu (přestavování serva, určitý počet bliknutí světel), další akce v pořadí se spuští až po dokončení předchozí. Pokud chcete, aby se akce zpracovaly ihned (je-li to možné), připište na konec definice ":N".
 
@@ -39,7 +44,7 @@ DEF:1:+:N
 Reakce na tlačítko 1, jeho stisk (+), nečekáme na dokončení.
 
 == Přidávání akcí ==
-Po úvodním příkazu DEF se '''všechny''' příkazy zaznamenají jako akce do příkazové sekvence. Vypíše-li příkaz chybu, nezaznamená se. Počet akcí je omezen na 16. Zadaná příkaz se ihned provede - netýká se příkazů čekání a řízení. Záznam se ukončí příkazem 
+Po úvodním příkazu DEF se zapisované příkazy (skoro všechny) zaznamenají jako akce do příkazové sekvence jako akce k provedení. Je-li to možné, rovnou se také provedou (sepnutí vstupu, posun serva). Vypíše-li příkaz chybu, nezaznamená se. Počet akcí je omezen na 16. Záznam posloupnosti akcí se ukončí příkazem 
 <blockquote>
 FIN
 </blockquote>
@@ -52,7 +57,7 @@ Pokud se spletete, mohou se hodit tyto pomocné příkazy:
 : zruší celou definici, neuloží ji. Pokud se přepisovala stará definice, použitím ERR zůstane původní obsah.
 
 = Více sekvencí =
-Definice jsou číslované, je možné více definic (sekvencí) přiřadit stisku (rozepnutí) téhož spínače. V takovém případě se provedou (zahájí provádění) '''všechny''' definice, které odpovídají spínači, začnou se vykonávat zároveň; první akce se vykonají v pořadí čísel svých definic. Vykonávání dalších akcí v sekvencích pak závisí na čekání na dokončení těch předchozích.
+Definice jsou číslované (aby se daly přepisovat a mazat), je možné více definic (sekvencí) přiřadit stisku (rozepnutí) téhož spínače. V takovém případě se provedou (zahájí provádění) '''všechny''' definice, které odpovídají spínači, začnou se vykonávat zároveň; první akce se vykonají v pořadí čísel svých definic. Vykonávání dalších akcí v sekvencích pak závisí na čekání na dokončení těch předchozích.
 
 == Příklady ==
 Příklady - jednotlivé akce vysvětlím blíže dále.
