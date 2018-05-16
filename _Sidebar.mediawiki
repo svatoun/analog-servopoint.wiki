@@ -1,3 +1,4 @@
+# [[Schema-a-plosny-spoj|Schéma a plošný spoj]]
 # [[Spojeni-s-PC|Spojení s PC]]
 # [[Prirazeni-funkce-tlacitku|Přiřazení funkce tlačítku]]
 # [[Ovladani-serv|Ovládání serv]]
