@@ -5,7 +5,7 @@ Schema je pro verzi B3, se šroubovací svorkovnicí pro spínané výstupy a tr
 
 ## Navrh plošného spoje
 ![Plošný spoj](servopoinB3.jpg)
-Plošný spoj jako PDF ke stažení: ![PDF](servopoinB3.pdf)
+[Plošný spoj jako PDF ke stažení](servopoinB3.pdf)
 
 ## Osazovací plán
 ![Osazovací plán](servopoinB3-osaz.jpg )
