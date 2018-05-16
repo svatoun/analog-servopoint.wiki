@@ -48,7 +48,7 @@ Některé funkce ServoPointu jsou vyvedené na pinové konektory a slouží k za
 Možnosti rozšiřujících desek budou popsané samostatně.
 
 = Další informace =
-# [Schema-a-plosny-spoj]: Schéma a plošný spoj
+# [[Schema-a-plosny-spoj|Schéma a plošný spoj]]
 # [[Spojeni-s-PC|Spojení s PC]]: Připojení PC, jak zadávat příkazy
 # [[Prirazeni-funkce-tlacitku|Přiřazení funkce tlačítku]]
 # [[Ovladani-serv|Ovládání serv]]
