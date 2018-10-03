@@ -41,8 +41,10 @@ Popis "blikací sekvence" se musí provést zvlášť (důvod viz kód programu 
 
 Blikání se konfiguruje jako
 <blockquote><pre>
-FLS:a:b:c
+FLS:n:a:b:c
 </pre></blockquote>
+;n
+: číslo blikacího stylu, 1-4.
 ;a
 : délka zapnutí, v jednotkách 50ms
 ;b
