@@ -27,9 +27,12 @@ Tlačítka (přepínače) předpokládá uspořádaná do matice 4x4 (viz [[zapo
 Řádky a sloupce tlačítek se připojují dutinkovou lištou na hřebínkové konektory <code>ROWS</code> a <code>COLS</code> - viz obrázek níže.
 
 [[konektory.jpg|alt=Konektory]]
-== Vstup pro sběrnici RS485 ==
-Volitelně k "původnímu" způsobu ovládání je možné ServoPoint připojit ke sběrnici '''SBUS''' (viz [http://cs.ttodbocna.wikia.com/wiki/Analog_TCO Wiki Analogové TCO]). Potom ServoPoint přijímá povely ze sběrnice od TCO a ne z klávesnice. '''musí se vyměnit ovládací software''', sketch se musí vzít z větve "[https://github.com/svatoun/analog-servopoint/tree/feature/rs485_input rs485_input]".
-Na konektor "COLS" se pak namísto klávesnice připojí [[SCOM_Rozsireni|SCOM rozšíření]], do kterého se přivede řídící datový kabel UTP s konektorem RJ12.
+== Vstup pro sběrnici RS485 SBUS ==
+Volitelně k "původnímu" způsobu ovládání je možné ServoPoint připojit ke sběrnici '''SBUS''' (viz [http://cs.ttodbocna.wikia.com/wiki/Analog_TCO Wiki Analogové TCO]) namísto tlačítek. Potom ServoPoint přijímá povely ze sběrnice od TCO a ne z klávesnice či tlačítek. '''musí se vyměnit ovládací software''', sketch se musí vzít z větve "[https://github.com/svatoun/analog-servopoint/tree/feature/rs485_input rs485_input]".
+
+Na konektor "COLS" se pak namísto klávesnice připojí [[SBUS_Rozsireni|SBUS rozšíření]], do kterého se přivede řídící datový kabel UTP s konektorem RJ12.
+
+Takové ovládání umožňuje pracovat s podstatně větším množstvím přepínačů, které lze jednotlivým ServoPointům přiřazovat jednotlivě, nebo po skupinách. Nezávisle na počtu ovládacích prvků jsou k přenosu zapotřebí jen '''3 vodiče''', ideální je použít běžný UTP kabel. Více viz [[SBUS_Rozsireni|SBUS rozšíření]].
 
 = Výstupy =
 
